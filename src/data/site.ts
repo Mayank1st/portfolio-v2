@@ -8,6 +8,7 @@ export const site = {
   eyebrow: 'Backend & GenAI engineer · Bangalore',
   location: 'Bangalore, India',
   email: 'exams.mayank1st@gmail.com',
+  homeUrl: 'https://mayank1st.github.io/portfolio-v2/',
   github: 'https://github.com/Mayank1st',
   linkedin: 'https://www.linkedin.com/in/mayank1st',
   linkedinCerts: 'https://www.linkedin.com/in/mayank1st/details/certifications/',

@@ -1,0 +1,7 @@
+# Netlify builds the same site at the root of the old portfolio URL.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
