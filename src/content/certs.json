@@ -1,1 +1,41 @@
-[]
+[
+  {
+    "id": "udemy-fastapi-full-stack-mastery",
+    "order": 1,
+    "name": "FastAPI Full Stack Mastery: Build, Test, Deploy, Earn",
+    "issuer": "Udemy",
+    "date": "Mar 2026",
+    "category": "Backend",
+    "skills": ["FastAPI"],
+    "url": "https://ude.my/UC-c6324b8a-b4e2-4b88-b436-f4fe160cca4b"
+  },
+  {
+    "id": "masai-full-stack-web-development",
+    "order": 2,
+    "name": "Full Stack Web Development",
+    "issuer": "Masai",
+    "date": "May 2024",
+    "category": "Web",
+    "skills": ["Full-Stack Development"]
+  },
+  {
+    "id": "masai-zoom-marathon-14",
+    "order": 3,
+    "name": "Zoom Marathon Challenge, Season 14",
+    "issuer": "Masai",
+    "date": "Mar 2024",
+    "category": "Communication",
+    "skills": ["English"],
+    "url": "https://certs.masaischool.com/certificate/zmc14-ft33-204"
+  },
+  {
+    "id": "nslcomp-technology-management-internship",
+    "order": 4,
+    "name": "Technology Management Internship",
+    "issuer": "NSLCOMP",
+    "date": "Apr 2021",
+    "category": "Web",
+    "skills": ["Web Development"],
+    "url": "https://drive.google.com/file/d/1pTpRddgp_H2uqF_bjItU0Mra7jyjN95n/view?usp=sharing"
+  }
+]
