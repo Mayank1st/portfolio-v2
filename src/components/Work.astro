@@ -54,7 +54,9 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
               <>
                 <div class="pd-shot">
                   {p.data.shots.map((s, j) => (
-                    <Image src={s.src} alt={s.alt} widths={[640, 1200]} sizes="(max-width: 900px) 100vw, 520px" class="pd-img" data-shot={j} hidden={j !== 0} />
+                    <a href={s.src.src} target="_blank" rel="noopener" class="pd-img" data-shot={j} hidden={j !== 0} aria-label={`Open screenshot ${j + 1} full size`}>
+                      <Image src={s.src} alt={s.alt} widths={[640, 1200]} sizes="(max-width: 900px) 100vw, 520px" />
+                    </a>
                   ))}
                 </div>
                 {p.data.shots.length > 1 && (
@@ -401,9 +403,15 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
     border: 1px solid var(--line);
   }
   .pd-shot :global(.pd-img) {
+    display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    cursor: zoom-in;
+  }
+  .pd-shot :global(.pd-img img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
     display: block;
   }
   .pd-shot :global(.pd-img[hidden]) {
