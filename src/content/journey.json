@@ -1,0 +1,48 @@
+[
+  {
+    "id": "bca",
+    "order": 1,
+    "type": "study",
+    "when": "2018 — 2021",
+    "title": "BCA, CGPA 8.8",
+    "place": "Yogoda Satsanga Mahavidyalaya, Ranchi",
+    "note": "Bachelor of Computer Applications."
+  },
+  {
+    "id": "mca",
+    "order": 2,
+    "type": "study",
+    "when": "2022 — 2024",
+    "title": "MCA, CGPA 9.09",
+    "place": "SRM University, Sonepat",
+    "note": "Master of Computer Applications."
+  },
+  {
+    "id": "masai",
+    "order": 3,
+    "type": "study",
+    "when": "2024",
+    "title": "Full Stack Web Development",
+    "place": "Masai School",
+    "note": "Full-stack web development course."
+  },
+  {
+    "id": "regenesys",
+    "order": 4,
+    "type": "work",
+    "when": "Oct 2024 — Nov 2025",
+    "title": "Backend Developer",
+    "place": "Regenesys · remote",
+    "note": "FastAPI services, AWS SQS notifications, exam system."
+  },
+  {
+    "id": "quickads",
+    "order": 5,
+    "type": "work",
+    "when": "Nov 2025 — now",
+    "title": "Generative AI Engineer",
+    "place": "QuickAds · Bangalore",
+    "note": "Image pipelines, the Remy agent, Google Ads.",
+    "current": true
+  }
+]

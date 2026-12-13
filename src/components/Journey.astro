@@ -1,0 +1,101 @@
+---
+import { getCollection } from 'astro:content';
+
+const steps = (await getCollection('journey')).sort((a, b) => a.data.order - b.data.order);
+const from = steps[0]?.data.when.slice(0, 4);
+---
+
+<section id="journey" class="section">
+  <div class="section-head reveal">
+    <h2 class="h2">Journey</h2>
+    <p class="kicker">{from} → now · study and work in one line</p>
+  </div>
+  <ol class="line">
+    {steps.map(({ data: j }) => (
+      <li class:list={['card', 'step', 'reveal', { now: j.current }]}>
+        <span class="bar" data-type={j.type} aria-hidden="true"></span>
+        <div class="top">
+          <span class="mono when">{j.when}</span>
+          <span class="mono type">{j.current ? 'now' : j.type}</span>
+        </div>
+        <h3 class="display title">{j.title}</h3>
+        <span class="place">{j.place}</span>
+        <p class="note">{j.note}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .line {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 14px;
+  }
+  .step {
+    position: relative;
+    border-radius: 18px;
+    padding: 30px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .step.now {
+    border-color: var(--acc);
+  }
+  .bar {
+    position: absolute;
+    top: -1px;
+    left: 18px;
+    right: 18px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--line);
+  }
+  .bar[data-type='work'] {
+    background: var(--soft);
+  }
+  .now .bar {
+    background: var(--acc);
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .when {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .type {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .now .type {
+    background: var(--acc);
+    border-color: var(--acc);
+    color: var(--acc-ink);
+  }
+  .title {
+    margin: 6px 0 0;
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  .place {
+    font-size: 14px;
+    color: var(--soft);
+  }
+  .note {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,185 @@
+---
+import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+
+const certs = (await getCollection('certs')).sort((a, b) => a.data.order - b.data.order);
+const categories = ['All', ...new Set(certs.map((c) => c.data.category))];
+const LIMIT = 6;
+const initials = (s: string) =>
+  s.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || 'C';
+---
+
+<section id="certs" class="section">
+  <div class="section-head reveal">
+    <div class="headtext">
+      <h2 class="h2">Certifications</h2>
+      {certs.length > 0 && <p class="kicker">{certs.length} credentials · verified links</p>}
+    </div>
+    <a href={site.linkedinCerts} class="btn" target="_blank" rel="noopener">All on LinkedIn ↗</a>
+  </div>
+
+  {certs.length === 0 ? (
+    <p class="empty card reveal">
+      My certifications are listed on LinkedIn for now. <a href={site.linkedinCerts} class="ul acc" target="_blank" rel="noopener">See them there ↗</a>
+    </p>
+  ) : (
+    <div data-certs>
+      {categories.length > 2 && (
+        <div class="filters" role="group" aria-label="Filter certifications">
+          {categories.map((c, i) => (
+            <button type="button" class="chip" data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>
+          ))}
+        </div>
+      )}
+      <div class="grid">
+        {certs.map(({ data: c }, i) => (
+          <article class="card cert" data-cat={c.category} hidden={i >= LIMIT}>
+            <div class="who">
+              <span class="logo">
+                {c.logo ? <img src={c.logo} alt="" loading="lazy" /> : <span class="display mono-mark">{initials(c.issuer)}</span>}
+              </span>
+              <div class="meta">
+                <span class="issuer">{c.issuer}</span>
+                <span class="mono date">{c.date}</span>
+              </div>
+            </div>
+            <h3 class="display name">{c.name}</h3>
+            {c.skills.length > 0 && <div class="skills">{c.skills.map((s) => <span class="tag">{s}</span>)}</div>}
+            {c.url && <a href={c.url} class="mono ul acc link" target="_blank" rel="noopener">Show credential ↗</a>}
+          </article>
+        ))}
+      </div>
+      <div class="morewrap" hidden={certs.length <= LIMIT}>
+        <button type="button" class="btn" data-more>Show all {certs.length}</button>
+      </div>
+    </div>
+  )}
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-certs]');
+  if (root) {
+    const LIMIT = 6;
+    const cards = [...root.querySelectorAll<HTMLElement>('.cert')];
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const more = root.querySelector<HTMLButtonElement>('[data-more]')!;
+    let filter = 'All';
+    let all = false;
+    const paint = () => {
+      const match = cards.filter((c) => filter === 'All' || c.dataset.cat === filter);
+      cards.forEach((c) => (c.hidden = true));
+      match.forEach((c, i) => (c.hidden = !all && i >= LIMIT));
+      more.parentElement!.hidden = match.length <= LIMIT;
+      more.textContent = all ? 'Show fewer' : `Show all ${match.length}`;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === filter)));
+    };
+    chips.forEach((c) => c.addEventListener('click', () => { filter = c.dataset.filter!; all = false; paint(); }));
+    more.addEventListener('click', () => { all = !all; paint(); });
+  }
+</script>
+
+<style>
+  .headtext {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .empty {
+    margin: 0;
+    padding: 22px 24px;
+    color: var(--soft);
+  }
+  .empty:hover {
+    transform: none;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+    gap: 14px;
+  }
+  .cert {
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cert[hidden] {
+    display: none;
+  }
+  .who {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .mono-mark {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--acc);
+  }
+  .meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .issuer {
+    font-size: 14px;
+    color: var(--soft);
+  }
+  .date {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .name {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.25;
+    font-weight: 700;
+  }
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .skills .tag {
+    font-size: 12px;
+    padding: 2px 8px;
+  }
+  .link {
+    margin-top: auto;
+    align-self: flex-start;
+    font-size: 13px;
+    padding: 4px 0;
+  }
+  .morewrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 22px;
+  }
+  .morewrap[hidden] {
+    display: none;
+  }
+</style>

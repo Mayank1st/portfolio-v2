@@ -1,0 +1,65 @@
+---
+// A graffiti robot with its role chip. Position it from the parent with a class.
+import RobotHello from './robots/RobotHello.astro';
+import RobotPeace from './robots/RobotPeace.astro';
+import RobotTalk from './robots/RobotTalk.astro';
+
+interface Props {
+  robot: 'hello' | 'peace' | 'talk';
+  status: string;
+  class?: string;
+  chipAt?: string;
+}
+
+const { robot, status, class: cls, chipAt = '45%' } = Astro.props;
+const Robot = { hello: RobotHello, peace: RobotPeace, talk: RobotTalk }[robot];
+---
+
+<figure class:list={['agent', cls]}>
+  <div class="float"><Robot /></div>
+  <figcaption class="mono status" style={`left:${chipAt}`}>
+    <span class="live" aria-hidden="true"></span>{status}
+  </figcaption>
+</figure>
+
+<style>
+  .agent {
+    position: relative;
+    margin: 0;
+    pointer-events: none;
+  }
+  .float {
+    animation: bob 6s ease-in-out infinite;
+  }
+  .agent :global(.robot) {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .status {
+    position: absolute;
+    bottom: -6px;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--soft);
+    box-shadow: 0 6px 20px -10px var(--shade);
+  }
+  .status .live {
+    width: 7px;
+    height: 7px;
+  }
+  @keyframes bob {
+    50% {
+      transform: translateY(-8px) rotate(-1deg);
+    }
+  }
+</style>

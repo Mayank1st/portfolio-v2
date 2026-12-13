@@ -1,0 +1,231 @@
+---
+import { askAgent } from '../data/site';
+
+const chips = askAgent.filter((x) => x.q).slice(0, 4);
+const first = askAgent[0];
+---
+
+<section id="ask" class="ask" aria-labelledby="ask-title">
+  <div class="panel">
+    <div class="bar mono">
+      <span class="who"><span class="live" aria-hidden="true"></span>ask-mayank.agent</span>
+      <span>grounded in his résumé · no guessing</span>
+    </div>
+    <div class="body">
+      <h2 id="ask-title" class="display title">Don't read the whole page. <span class="acc">Ask my agent.</span></h2>
+      <div class="chips" role="group" aria-label="Suggested questions">
+        {chips.map((c, i) => (
+          <button type="button" class="chip" data-ask={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {c.q}
+          </button>
+        ))}
+      </div>
+      <div class="answer" aria-live="polite">
+        <div class="q mono">&gt; <span data-q>{first.q}</span></div>
+        <p class="a"><span data-a>{first.a}</span><span class="cursor" aria-hidden="true">▍</span></p>
+        <div class="src mono" data-src-row>
+          <span>sources:</span>
+          <span data-src>{first.sources.map((s) => <span class="pill">{s}</span>)}</span>
+        </div>
+      </div>
+      <form class="form" data-ask-form>
+        <label for="ask-input" class="mono label">your question</label>
+        <input id="ask-input" name="q" type="text" autocomplete="off" placeholder="e.g. has he worked with Redis?" />
+        <button type="submit" class="btn btn--acc">Ask</button>
+      </form>
+    </div>
+  </div>
+  <script type="application/json" data-ask-data set:html={JSON.stringify(askAgent)} />
+</section>
+
+<script>
+  type QA = { q: string; a: string; sources: string[]; match: string };
+
+  const root = document.getElementById('ask');
+  if (root) {
+    const data: QA[] = JSON.parse(root.querySelector('[data-ask-data]')!.textContent || '[]');
+    const qEl = root.querySelector<HTMLElement>('[data-q]')!;
+    const aEl = root.querySelector<HTMLElement>('[data-a]')!;
+    const srcEl = root.querySelector<HTMLElement>('[data-src]')!;
+    const srcRow = root.querySelector<HTMLElement>('[data-src-row]')!;
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-ask]')];
+    const form = root.querySelector<HTMLFormElement>('[data-ask-form]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer: number | undefined;
+
+    const route = (text: string) => {
+      const t = text.toLowerCase();
+      // Check the specific intents before the broad "work" one.
+      const order = [3, 2, 1, 0];
+      for (const i of order) {
+        if (data[i]?.match && new RegExp(data[i].match).test(t)) return i;
+      }
+      return data.length - 1;
+    };
+
+    const show = (i: number, label?: string) => {
+      const item = data[i];
+      window.clearInterval(timer);
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(!label && Number(c.dataset.ask) === i)));
+      qEl.textContent = label || item.q;
+      srcEl.replaceChildren(
+        ...item.sources.map((s) => {
+          const span = document.createElement('span');
+          span.className = 'pill';
+          span.textContent = s;
+          return span;
+        }),
+      );
+      if (reduce) {
+        aEl.textContent = item.a;
+        srcRow.style.opacity = '1';
+        return;
+      }
+      let n = 0;
+      aEl.textContent = '';
+      srcRow.style.opacity = '0';
+      timer = window.setInterval(() => {
+        n = Math.min(item.a.length, n + 3);
+        aEl.textContent = item.a.slice(0, n);
+        if (n >= item.a.length) {
+          window.clearInterval(timer);
+          srcRow.style.opacity = '1';
+        }
+      }, 22);
+    };
+
+    chips.forEach((c) => c.addEventListener('click', () => show(Number(c.dataset.ask))));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = form.elements.namedItem('q') as HTMLInputElement;
+      const text = input.value.trim();
+      if (!text) return;
+      show(route(text), text);
+      input.value = '';
+    });
+
+    // Type out the first answer once the panel scrolls into view.
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          show(0);
+        }
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(root);
+  }
+</script>
+
+<style>
+  .ask {
+    position: relative;
+    z-index: 1;
+    padding: 0 0 clamp(48px, 6vw, 88px);
+  }
+  .panel {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 24px;
+    box-shadow: 0 30px 70px -45px var(--shade);
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .who {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .who .live {
+    width: 7px;
+    height: 7px;
+  }
+  .body {
+    padding: clamp(18px, 3vw, 30px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .title {
+    margin: 0;
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .answer {
+    border-radius: 16px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 150px;
+  }
+  .q {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .a {
+    margin: 0;
+    font-size: 17px;
+  }
+  .src {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    transition: opacity 0.3s ease;
+  }
+  .src :global(.pill) {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+  }
+  .form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .label {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  input {
+    flex: 1 1 260px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    font-size: 16px;
+  }
+  input:focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 1px;
+  }
+  .form .btn {
+    min-height: 48px;
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import SvgFilters from '../components/SvgFilters.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import AskAgent from '../components/AskAgent.astro';
+import Marquee from '../components/Marquee.astro';
+import Stats from '../components/Stats.astro';
+import Pipeline from '../components/Pipeline.astro';
+import Work from '../components/Work.astro';
+import Journey from '../components/Journey.astro';
+import Certs from '../components/Certs.astro';
+import Contact from '../components/Contact.astro';
+import { site } from '../data/site';
+
+// Sections in page order. Remove a line to drop a section.
+---
+
+<Base>
+  <SvgFilters />
+  <Header />
+  <main id="main">
+    <div class="wrap">
+      <Hero />
+      <AskAgent />
+    </div>
+    <Marquee />
+    <div class="wrap">
+      <Stats />
+      <Pipeline />
+      <Work />
+      <Journey />
+      <Certs />
+      <Contact />
+    </div>
+  </main>
+  <footer class="footer mono">
+    <div class="wrap row">
+      <span>© {new Date().getFullYear()} {site.name}</span>
+      <span>{site.location}</span>
+    </div>
+  </footer>
+</Base>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .row {
+    padding-top: 22px;
+    padding-bottom: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+</style>

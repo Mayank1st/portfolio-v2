@@ -1,0 +1,176 @@
+---
+import { site } from '../data/site';
+
+const links = [
+  { href: '#work', label: 'work' },
+  { href: '#journey', label: 'journey' },
+  { href: '#certs', label: 'certs' },
+  { href: '#contact', label: 'contact' },
+];
+---
+
+<header class="header">
+  <nav class="nav" aria-label="Main">
+    <a href="#top" class="brand">
+      <span class="mark display">MK</span>
+      <span class="mono handle">{site.handle}</span>
+    </a>
+    <div class="links mono">
+      {links.map((l) => <a href={l.href} class="ul navlink" data-nav={l.href.slice(1)}>{l.label}</a>)}
+      <button type="button" class="theme" aria-label="Switch colour theme" data-theme-toggle>
+        <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path></svg>
+      </button>
+      <a href="#contact" class="btn btn--acc hire" data-hire>hire me</a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  // Theme toggle
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  toggle?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme !== 'dark';
+    if (dark) root.dataset.theme = 'dark';
+    else delete root.dataset.theme;
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    } catch {}
+  });
+
+  // Underline the nav link of the section in view
+  const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
+  const sections = navLinks
+    .map((a) => document.getElementById(a.dataset.nav!))
+    .filter((s): s is HTMLElement => !!s);
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        navLinks.forEach((a) => a.setAttribute('aria-current', String(a.dataset.nav === e.target.id)));
+      }
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  sections.forEach((s) => io.observe(s));
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--nav);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 12px var(--gutter);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--acc);
+  }
+  .handle {
+    font-size: 14px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 20px;
+    font-size: 13px;
+  }
+  .navlink {
+    color: var(--muted);
+    padding: 10px 0;
+  }
+  .theme {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+  }
+  .theme:hover {
+    border-color: var(--acc);
+  }
+  .theme:active {
+    transform: scale(0.92);
+  }
+  .moon,
+  :global([data-theme='dark']) .sun {
+    display: none;
+  }
+  :global([data-theme='dark']) .moon {
+    display: block;
+  }
+  .hire {
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 12px;
+    font-weight: 500;
+  }
+  @media (max-width: 640px) {
+    .handle {
+      display: none;
+    }
+    .links {
+      gap: 4px 14px;
+    }
+  }
+  @media (max-width: 520px) {
+    .nav {
+      flex-wrap: nowrap;
+      gap: 12px;
+    }
+    .links {
+      flex-wrap: nowrap;
+      gap: 12px;
+    }
+    /* "hire me" already goes to contact */
+    .navlink[data-nav='contact'] {
+      display: none;
+    }
+    .hire {
+      padding: 0 14px;
+    }
+  }
+  @media (max-width: 420px) {
+    .nav {
+      justify-content: center;
+    }
+    .brand {
+      display: none;
+    }
+  }
+</style>

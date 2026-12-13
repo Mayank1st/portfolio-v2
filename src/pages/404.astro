@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+const home = import.meta.env.BASE_URL;
+---
+
+<Base title="Page not found · Mayank Kumar">
+  <main id="main" class="wrap nf">
+    <p class="kicker">404</p>
+    <h1 class="h2">This page went off-script.</h1>
+    <a class="btn btn--acc" href={home}>Back to the portfolio</a>
+  </main>
+</Base>
+
+<style>
+  .nf {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+  }
+</style>
