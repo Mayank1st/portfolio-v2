@@ -7,8 +7,8 @@ does: "Makes a flat ad image editable again."
 built: "Google Vision finds the text, segmentation models cut out the product, and a chat interface edits the layers."
 result: "Text and product become separate, editable layers."
 stack: ["Python", "Google Vision", "Segmentation", "LLM"]
+shots:
+  - src: ../../assets/shots/layer-editor.jpg
+    alt: "QuickAds Layer Editor: the ad in preview, with a chat box to edit it by prompt"
 # url: https://live-link.example   <- live link, shows an "Open live" button
-# shots:                            <- screenshots, put the files in src/assets/shots/
-#   - src: ../../assets/shots/delayering-1.png
-#     alt: What the screenshot shows
 ---
