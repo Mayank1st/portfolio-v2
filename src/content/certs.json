@@ -6,8 +6,11 @@
     "issuer": "Udemy",
     "date": "Mar 2026",
     "category": "Backend",
-    "skills": ["FastAPI"],
-    "url": "https://ude.my/UC-c6324b8a-b4e2-4b88-b436-f4fe160cca4b"
+    "skills": [
+      "FastAPI"
+    ],
+    "url": "https://ude.my/UC-c6324b8a-b4e2-4b88-b436-f4fe160cca4b",
+    "logo": "../assets/logos/udemy.svg"
   },
   {
     "id": "masai-full-stack-web-development",
@@ -16,7 +19,13 @@
     "issuer": "Masai",
     "date": "May 2024",
     "category": "Web",
-    "skills": ["Full-Stack Development"]
+    "skills": [
+      "Full-Stack Development"
+    ],
+    "logo": "../assets/logos/masai.png",
+    "logoBg": "#111111",
+    "url": "https://www.linkedin.com/in/mayank1st/details/certifications/",
+    "linkLabel": "View on LinkedIn"
   },
   {
     "id": "masai-zoom-marathon-14",
@@ -25,8 +34,12 @@
     "issuer": "Masai",
     "date": "Mar 2024",
     "category": "Communication",
-    "skills": ["English"],
-    "url": "https://certs.masaischool.com/certificate/zmc14-ft33-204"
+    "skills": [
+      "English"
+    ],
+    "url": "https://certs.masaischool.com/certificate/zmc14-ft33-204",
+    "logo": "../assets/logos/masai.png",
+    "logoBg": "#111111"
   },
   {
     "id": "nslcomp-technology-management-internship",
@@ -35,7 +48,9 @@
     "issuer": "NSLCOMP",
     "date": "Apr 2021",
     "category": "Web",
-    "skills": ["Web Development"],
+    "skills": [
+      "Web Development"
+    ],
     "url": "https://drive.google.com/file/d/1pTpRddgp_H2uqF_bjItU0Mra7jyjN95n/view?usp=sharing"
   }
 ]

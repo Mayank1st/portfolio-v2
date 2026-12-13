@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import { site } from '../data/site';
 
 const certs = (await getCollection('certs')).sort((a, b) => a.data.order - b.data.order);
@@ -35,8 +36,12 @@ const initials = (s: string) =>
         {certs.map(({ data: c }, i) => (
           <article class="card cert" data-cat={c.category} hidden={i >= LIMIT}>
             <div class="who">
-              <span class="logo">
-                {c.logo ? <img src={c.logo} alt="" loading="lazy" /> : <span class="display mono-mark">{initials(c.issuer)}</span>}
+              <span class:list={['logo', { wide: c.logo }]} style={c.logoBg ? `background:${c.logoBg};border-color:${c.logoBg}` : undefined}>
+                {c.logo ? (
+                  <Image src={c.logo} alt={`${c.issuer} logo`} height={60} loading="lazy" />
+                ) : (
+                  <span class="display mono-mark" aria-hidden="true">{initials(c.issuer)}</span>
+                )}
               </span>
               <div class="meta">
                 <span class="issuer">{c.issuer}</span>
@@ -45,7 +50,7 @@ const initials = (s: string) =>
             </div>
             <h3 class="display name">{c.name}</h3>
             {c.skills.length > 0 && <div class="skills">{c.skills.map((s) => <span class="tag">{s}</span>)}</div>}
-            {c.url && <a href={c.url} class="mono ul acc link" target="_blank" rel="noopener">Show credential ↗</a>}
+            {c.url && <a href={c.url} class="mono ul acc link" target="_blank" rel="noopener">{c.linkLabel ?? 'Show credential'} ↗</a>}
           </article>
         ))}
       </div>
@@ -130,9 +135,18 @@ const initials = (s: string) =>
     background: var(--bg);
     border: 1px solid var(--line);
   }
-  .logo img {
-    width: 100%;
-    height: 100%;
+  .logo.wide {
+    width: auto;
+    min-width: 46px;
+    max-width: 118px;
+    padding: 0 12px;
+    background: #ffffff;
+  }
+  .logo :global(img) {
+    display: block;
+    width: auto;
+    height: 22px;
+    max-width: 100%;
     object-fit: contain;
   }
   .mono-mark {

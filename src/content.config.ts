@@ -41,7 +41,7 @@ const journey = defineCollection({
 // section shows a link to LinkedIn instead of cards.
 const certs = defineCollection({
   loader: file('./src/content/certs.json'),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     order: z.number().default(0),
     name: z.string(),
     issuer: z.string(),
@@ -49,7 +49,12 @@ const certs = defineCollection({
     category: z.string(),
     skills: z.array(z.string()).default([]),
     url: z.url().optional(),
-    logo: z.url().optional(),
+    // Text of the link button; defaults to "Show credential".
+    linkLabel: z.string().optional(),
+    // Issuer logo, a file in src/assets/logos/ (path relative to certs.json).
+    logo: image().optional(),
+    // Tile colour behind the logo, for logos made for dark backgrounds.
+    logoBg: z.string().optional(),
   }),
 });
 
